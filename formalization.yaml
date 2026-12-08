@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — do not submit. Scaffold only; exactly one lemma is Lean-checked
+# (mass_of_count). Every other proof step is a sorry-marked TODO.
+# Formalization race, NOT a new theorem: the RH-conditional result was
+# claimed 4x in Nov 2026 (Mori, lixiang90, Henriksson, Martins); Henriksson
+# refereed VERIFIED by erdosproblemaday. Remaining value: completed Lean
+# formalization, building on Henriksson's already-verified deduction.
+version: "v0.4"
+
+project:
+  name: "Erdős 462: least prime factors in short intervals (RH-conditional, now unconditional via the Lean RH archive)"
+  description: >-
+    Formalization of the composite reading of Erdős–Graham problem 462:
+    there are C, c > 0 such that the sum of p(n)/n over composite n in
+    [x, x + C√x (log x)²] is at least c for all large x, where p(n) is the
+    least prime factor. Henriksson (Zenodo 24422158 v3) proves the explicit
+    form C = 384, c = 14/9 from x ≥ 9.6×10³⁷ under RH, by a Lean-verified
+    deduction from the Chirre–Hagen mean-square estimate; the RH hypothesis
+    is discharged by the machine-verified Lean archive for RH (ζ)
+    (lsernau/grh-lean, grh-compact/src/Main.lean: riemannHypothesis).
+    This entry scaffolds the full chain: RH import → Chirre–Hagen Theorem 3
+    (GAP 1, not formalized) → Henriksson assembly (GAP 2, already
+    Lean-verified by Henriksson — to vendor/port, not redo) → Erdős 462.
+    The literal (primes-included) reading follows since prime terms are
+    nonnegative. No novelty as a mathematical result is claimed.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11N05", "11N25", "11N37"]
+
+sources:
+  - title: "A solution to the composite form of Erdős problem 462 under the Riemann hypothesis"
+    authors: ["Adam Henriksson"]
+    id: "10.5281/zenodo.24422158"
+    type: "preprint"
+    location: "https://zenodo.org/records/24422158"
+    relationship: "formalizes"
+    note: "v3, 21 Nov 2026. Explicit Thm 1.1 (C = 384, c = 14/9, x ≥ 9.6×10³⁷) + Thm 1.2. Ships a Lean 4.33.1 project verifying the deduction from Chirre–Hagen Thm 3; refereed VERIFIED by erdosproblemaday. The deduction half is already done — vendor/port it, do not redo."
+    author_endorsement: "n/a"
+  - title: "On Goldbach numbers in short intervals"
+    authors: ["Andrés Chirre", "Markus Valås Hagen"]
+    id: "10.1007/s40993-026-00767-6"
+    type: "article"
+    location: "https://link.springer.com/article/10.1007/s40993-026-00767-6"
+    relationship: "formalizes"
+    note: "Res. Number Theory 12 (2026), art. 82. Theorem 3 (RH → Jθ bound, constant 2.5571) is the analytic input; Theorem 2 (Jψ bound, 2.2258) is the intermediate step. Neither implication from RH is formalized anywhere yet — GAP 1."
+    author_endorsement: "n/a"
+  - title: "An explicit mean-value estimate for the prime number theorem in intervals"
+    authors: ["Michael Cully-Hugill", "Adrian W. Dudek"]
+    id: "10.1017/S1446788723000113"
+    type: "article"
+    location: "https://doi.org/10.1017/S1446788723000113"
+    relationship: "background"
+    note: "J. Aust. Math. Soc. 117 (2024). Theorem 1 (Jθ < 202 δ x² log²x) is Henriksson's second input (wide interval, Thm 1.2). Also not formalized from RH."
+    author_endorsement: "n/a"
+  - title: "Least prime factors in short intervals under the Riemann Hypothesis"
+    authors: ["Pedro Martins"]
+    id: "10.5281/zenodo.24431352"
+    type: "preprint"
+    location: "https://zenodo.org/records/24431352"
+    relationship: "background"
+    note: "Strongest maths of the four (asymptotic 4C ± O(√C) under RH; Zhang's conjecture under pair correlation). Its Lean file is uncompiled with 19 sorries — not a formal proof; do not use as a base."
+    author_endorsement: "n/a"
+  - title: "#462, least prime factors in short intervals: four answers to the composite reading under RH in eight days"
+    authors: ["erdosproblemaday"]
+    id: "https://www.erdosproblemaday.com/day/462-four-rh-conditional-answers-two-refereed"
+    type: "web page"
+    location: "https://www.erdosproblemaday.com/day/462-four-rh-conditional-answers-two-refereed"
+    relationship: "background"
+    note: "Referee reports: Henriksson VERIFIED, Martins PARTIAL (mathematics sound). Confirms Chirre–Hagen Thm 3 and Cully-Hugill–Dudek Thm 1 match Henriksson's Lean hypotheses exactly; PNT input is the PNT itself; flags the Siebert-hypothesis and Lemma 3.1 caveats recorded in HENRIKSSON.md."
+    author_endorsement: "n/a"
+  - title: "GRH for Dirichlet L-functions (Lean archive, compact edition)"
+    authors: ["Levent Alpöge", "et al. (community cleanup: lsernau/grh-lean)"]
+    id: "https://github.com/lsernau/grh-lean"
+    type: "web page"
+    location: "https://github.com/lsernau/grh-lean"
+    relationship: "background"
+    note: "Machine-verified Lean proof of RH for ζ and GRH for Dirichlet L-functions (grh-compact/src/Main.lean: riemannHypothesis := New.zeta_zeros_on_line New.grh). No human end-to-end read yet. Discharges the RH hypothesis of the 462 argument; it is used in this scaffold only as an explicit hypothesis (hRH : RiemannHypothesis), not as an imported proof."
+    author_endorsement: "n/a"
+
+formalization:
+  status: "draft"
+  toolchain: "leanprover/lean4:v4.35.0-rc2"
+  mathlib_rev: "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+  # Sorry inventory (2026-12-08): Challenge.lean: 2 (erdos_462,
+  # erdos_462_composites); Solution.lean: 4 (chirre_hagen_of_rh,
+  # explicit_bounds_of_selberg, composite_sum_384_of_bounds,
+  # erdos_462_of_selberg transport step). mass_of_count is proved
+  # (Lean-checked 2026-12-08, see README §5); the chaining lemmas
+  # erdos_462_composites_of_selberg / erdos_462_unconditional are proved
+  # modulo those sorries. No full `lake build` was run on this cell
+  # (long builds are SIGTERM-killed here); only targeted single-file
+  # elaboration against a sibling project's prebuilt Mathlib cache.
+  axioms_allowed: ["propext", "Classical.choice", "Quot.sound"]
