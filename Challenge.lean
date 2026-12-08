@@ -19,6 +19,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 namespace Erdos462GRH
 
 open Filter
