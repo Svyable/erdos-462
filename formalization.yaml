@@ -83,17 +83,74 @@ sources:
     note: "Machine-verified Lean proof of RH for ζ and GRH for Dirichlet L-functions (grh-compact/src/Main.lean: riemannHypothesis := New.zeta_zeros_on_line New.grh). No human end-to-end read yet. Discharges the RH hypothesis of the 462 argument; it is used in this scaffold only as an explicit hypothesis (hRH : RiemannHypothesis), not as an imported proof."
     author_endorsement: "n/a"
 
-formalization:
-  status: "draft"
-  toolchain: "leanprover/lean4:v4.35.0-rc2"
-  mathlib_rev: "065356127b1dc0016f66b7283ce0ce2c4055aa55"
-  # Sorry inventory (2026-12-08): Challenge.lean: 2 (erdos_462,
-  # erdos_462_composites); Solution.lean: 4 (chirre_hagen_of_rh,
-  # explicit_bounds_of_selberg, composite_sum_384_of_bounds,
-  # erdos_462_of_selberg transport step). mass_of_count is proved
-  # (Lean-checked 2026-12-08, see README §5); the chaining lemmas
-  # erdos_462_composites_of_selberg / erdos_462_unconditional are proved
-  # modulo those sorries. No full `lake build` was run on this cell
-  # (long builds are SIGTERM-killed here); only targeted single-file
-  # elaboration against a sibling project's prebuilt Mathlib cache.
-  axioms_allowed: ["propext", "Classical.choice", "Quot.sound"]
+status:
+  scope: >-
+    DRAFT — do not submit. Scaffold only. Full chain: RH import →
+    Chirre–Hagen Theorem 3 (GAP 1, not formalized) → Henriksson assembly
+    (GAP 2, already Lean-verified by Henriksson — to vendor/port, not
+    redo) → Erdős 462. Sorry inventory (2026-12-08): Challenge.lean: 2
+    (erdos_462, erdos_462_composites); Solution.lean: 4
+    (chirre_hagen_of_rh, explicit_bounds_of_selberg,
+    composite_sum_384_of_bounds, erdos_462_of_selberg transport step).
+    mass_of_count is proved (Lean-checked 2026-12-08, see README §5);
+    the chaining lemmas erdos_462_composites_of_selberg /
+    erdos_462_unconditional are proved modulo those sorries. No full
+    `lake build` was run on this cell (long builds are SIGTERM-killed
+    here); only targeted single-file elaboration against a sibling
+    project's prebuilt Mathlib cache. Toolchain
+    leanprover/lean4:v4.35.0-rc2, mathlib rev
+    065356127b1dc0016f66b7283ce0ce2c4055aa55 (2026-09-16, the rc2
+    toolchain-bump commit).
+  sorry_count: 4
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "AI-assisted Lean development"
+      tool_setup: "n/a"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Scaffold only; no proof work claimed."
+
+fidelity:
+  divergences: >-
+    Formalization race, NOT a new theorem: the RH-conditional result was
+    claimed four times in November 2026 and refereed VERIFIED for
+    Henriksson. The RH hypothesis is carried as an explicit hypothesis
+    (hRH : RiemannHypothesis), not as an imported proof; replacing it by
+    the machine-verified riemannHypothesis term is a one-line change once
+    the grh-lean dependency is added. Henriksson's deduction is to be
+    vendored/ported, not redone. No novelty as a mathematical result is
+    claimed.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Nothing is proved except mass_of_count; no submission claimed."
+
+alignment:
+  namespace: "Erdos462GRH"
+  statements:
+    - source: "Erdős 462, composite reading (Henriksson Thm 1.1, C = 384, c = 14/9)"
+      lean: "Erdos462GRH.erdos_462_composites"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Target theorem (composite reading); sorry-marked TODO in Challenge."
+    - source: "Erdős 462 (formal-conjectures Erdos462.erdos_462)"
+      lean: "Erdos462GRH.erdos_462"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Literal (primes-included) reading; follows from the composite reading; sorry-marked TODO."
+
+acknowledgements: >-
+  Erdős and Graham for the problem; Henriksson for the Lean-verified
+  deduction; Chirre and Hagen for Theorem 3; Alpöge and the grh-lean
+  community for the machine-verified RH archive; Mathlib; the Palomar
+  starter template.
