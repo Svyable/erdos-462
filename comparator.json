@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "definition_names": [
+    "Erdos462GRH.weight",
+    "Erdos462GRH.Erdos462",
+    "Erdos462GRH.Erdos462Composites"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos462GRH.erdos_462",
+    "Erdos462GRH.erdos_462_composites"
+  ]
+}
