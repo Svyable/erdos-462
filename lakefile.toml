@@ -1,6 +1,6 @@
 name = "erdos462-grh"
 version = "0.1.0"
-defaultTargets = ["Erdos462GRH"]
+defaultTargets = ["Challenge", "Solution", "Balanced"]
 
 [[require]]
 name = "mathlib"
@@ -8,4 +8,10 @@ scope = "leanprover-community"
 rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 
 [[lean_lib]]
-name = "Erdos462GRH"
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Balanced"

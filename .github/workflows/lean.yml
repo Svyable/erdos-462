@@ -1,0 +1,41 @@
+name: Finite proof certification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Reject proof escapes in active Lean sources
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          for p in pathlib.Path(".").glob("*.lean"):
+              s = p.read_text()
+              if re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", s):
+                  raise SystemExit(f"Forbidden proof escape in {p}")
+          PY
+      - name: Build exact specification and reductions
+        run: lake build Challenge Solution Balanced
+      - name: Run kernel regression tests
+        run: lake env lean Tests.lean
+      - name: Transitive axiom audit
+        run: |
+          set -o pipefail
+          lake env lean Audit.lean | tee audit.log
+          python3 scripts/audit.py audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-proof-audit
+          path: audit.log
+          if-no-files-found: ignore
