@@ -11,10 +11,20 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse HEAD
       - uses: leanprover/lean-action@v1
         with:
           build: false
           test: false
+          lint: false
       - name: Reject proof escapes in active Lean sources
         run: |
           python3 - <<'PY'
