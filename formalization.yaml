@@ -1,28 +1,17 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# DRAFT — do not submit. Scaffold only; exactly one lemma is Lean-checked
-# (mass_of_count). Every other proof step is a sorry-marked TODO.
-# Formalization race, NOT a new theorem: the RH-conditional result was
-# claimed 4x in Nov 2026 (Mori, lixiang90, Henriksson, Martins); Henriksson
-# refereed VERIFIED by erdosproblemaday. Remaining value: completed Lean
-# formalization, building on Henriksson's already-verified deduction.
+# DRAFT: no unconditional solution; do not submit either conjecture.
+# Prior-art descriptions below are inherited research notes, not new verification.
 version: "v0.4"
 
 project:
-  name: "Erdős 462: least prime factors in short intervals (RH-conditional, now unconditional via the Lean RH archive)"
+  name: "Erdős 462: finite reductions for least prime factors in short intervals"
   description: >-
-    Formalization of the composite reading of Erdős–Graham problem 462:
-    there are C, c > 0 such that the sum of p(n)/n over composite n in
-    [x, x + C√x (log x)²] is at least c for all large x, where p(n) is the
-    least prime factor. Henriksson (Zenodo 24422158 v3) proves the explicit
-    form C = 384, c = 14/9 from x ≥ 9.6×10³⁷ under RH, by a Lean-verified
-    deduction from the Chirre–Hagen mean-square estimate; the RH hypothesis
-    is discharged by the machine-verified Lean archive for RH (ζ)
-    (lsernau/grh-lean, grh-compact/src/Main.lean: riemannHypothesis).
-    This entry scaffolds the full chain: RH import → Chirre–Hagen Theorem 3
-    (GAP 1, not formalized) → Henriksson assembly (GAP 2, already
-    Lean-verified by Henriksson — to vendor/port, not redo) → Erdős 462.
-    The literal (primes-included) reading follows since prime terms are
-    nonnegative. No novelty as a mathematical result is claimed.
+    Draft formalization of finite least-factor mass and the unconditional logical
+    reductions from balanced semiprime supply to the composite and literal
+    conjectures. The supply theorem remains open in this repository. No RH
+    proof is imported, no analytic estimate is assumed as an axiom, and neither
+    headline conjecture is asserted as solved. The earlier conditional route
+    is retained in repository history. No novelty or author endorsement is claimed.
   authors:
     - "Sven Hardy Benson"
   license: "Apache-2.0"
@@ -80,20 +69,12 @@ sources:
     type: "web page"
     location: "https://github.com/lsernau/grh-lean"
     relationship: "background"
-    note: "Machine-verified Lean proof of RH for ζ and GRH for Dirichlet L-functions (grh-compact/src/Main.lean: riemannHypothesis := New.zeta_zeros_on_line New.grh). No human end-to-end read yet. Discharges the RH hypothesis of the 462 argument; it is used in this scaffold only as an explicit hypothesis (hRH : RiemannHypothesis), not as an imported proof."
+    note: "Inherited candidate archive reference; not imported or independently verified here. No claim that RH has been discharged."
     author_endorsement: "n/a"
 
 formalization:
   status: "draft"
   toolchain: "leanprover/lean4:v4.35.0-rc2"
   mathlib_rev: "065356127b1dc0016f66b7283ce0ce2c4055aa55"
-  # Sorry inventory (2026-12-08): Challenge.lean: 2 (erdos_462,
-  # erdos_462_composites); Solution.lean: 4 (chirre_hagen_of_rh,
-  # explicit_bounds_of_selberg, composite_sum_384_of_bounds,
-  # erdos_462_of_selberg transport step). mass_of_count is proved
-  # (Lean-checked 2026-12-08, see README §5); the chaining lemmas
-  # erdos_462_composites_of_selberg / erdos_462_unconditional are proved
-  # modulo those sorries. No full `lake build` was run on this cell
-  # (long builds are SIGTERM-killed here); only targeted single-file
-  # elaboration against a sibling project's prebuilt Mathlib cache.
+  # Draft: active finite reductions only; exact-head CI and submission review required.
   axioms_allowed: ["propext", "Classical.choice", "Quot.sound"]
